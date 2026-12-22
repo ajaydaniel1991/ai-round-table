@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Round Table</title>
+<meta name="theme-color" content="#00463c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Round Table">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--g:#00463c;--g2:#0b5a4d;--lime:#e6f5c8;--coral:#ff6f59;
+--bg:light-dark(#f4f6f3,#0d1412);--card:light-dark(#fff,#16201d);--ink:light-dark(#122019,#e8efe9);--mute:light-dark(#5b6b63,#9aaba2);--line:light-dark(#dbe3dd,#25332e);
+--claude:#e07a55;--gpt:#10a37f;--gemini:#4a8af4;--muse:#8b5cf6;--host:light-dark(#122019,#e6f5c8)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button.pri{background:var(--g);color:#fff;border-color:var(--g)}
+button.warn{background:var(--coral);color:#1b0b07;border-color:var(--coral)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{resize:vertical}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+small,.hint{font-size:13px;color:var(--mute)}
+a{color:inherit}
+
+header{background:var(--g);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
+header h1{font-size:clamp(32px,6vw,48px)}
+header p{color:var(--lime);margin:10px 0 0;max-width:42ch}
+.top{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.top button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.meter{margin-top:14px;font-size:14px;color:var(--lime)}
+#table{width:100%;max-width:440px;justify-self:center;display:block}
+#table .seat{cursor:pointer}
+#table .seat text{font:600 15px Inter,sans-serif;fill:#fff}
+#table .seat.off{opacity:.3}
+#table .ring{fill:none;stroke:var(--lime);stroke-width:5;opacity:0}
+#table .seat.talk .ring{opacity:1;animation:pulse 1.1s ease-in-out infinite}
+#table .seat.next .ring{opacity:.55;stroke-dasharray:6 6}
+@keyframes pulse{50%{stroke-width:11;opacity:.5}}
+@media (prefers-reduced-motion:reduce){#table .seat.talk .ring{animation:none}}
+@media(max-width:720px){header .wrap{grid-template-columns:minmax(0,1fr)}#table{max-width:330px;order:-1}}
+
+main{padding-top:20px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.topic h2{font-size:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row>*{flex:1 1 140px}
+#log{margin-top:20px;display:grid;gap:12px}
+.msg{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--mute));border-radius:14px;padding:12px 14px}
+.msg .who{font-weight:600;font-size:14px;color:var(--c);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.msg .who small{font-weight:400}
+.msg .txt{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.msg.host{--c:var(--host);background:transparent}
+.msg.err .txt{color:var(--coral)}
+.msg.wait .txt::after{content:"▍";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.empty{color:var(--mute);text-align:center;padding:28px 10px}
+
+#dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+#dock .wrap{display:grid;gap:8px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{flex:1 1 auto}
+.say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.say textarea{min-height:46px;max-height:140px;height:46px}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);max-height:90vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg{padding:18px}
+.dlg h2{font-size:24px}
+.seats{display:grid;gap:10px;margin-top:6px}
+.seatcfg{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--card)}
+.seatcfg .line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.seatcfg input[type=checkbox]{width:24px;height:24px}
+.steps{padding-left:20px;margin:6px 0}
+.steps li{margin:4px 0}
+.dlgfoot{position:sticky;bottom:0;background:var(--bg);padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.keyrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>AI Round Table</h1>
+      <p>Claude, ChatGPT, Gemini And Muse Spark Take Turns On Your Topic, Each Reading What The Others Said.</p>
+      <div class="top">
+        <button id="openSet" type="button">Settings And Key</button>
+        <button id="copyLog" type="button">Copy Chat</button>
+        <button id="clearLog" type="button">New Chat</button>
+      </div>
+      <div class="meter" id="meter">Spent This Chat: $0.000</div>
+    </div>
+    <svg id="table" viewBox="0 0 400 300" role="group" aria-label="Seats at the table. Tap a seat to make that AI speak next."></svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="topic">
+    <h2>What Should They Discuss?</h2>
+    <label for="topic">Topic Or Opening Question</label>
+    <textarea id="topic" rows="3" placeholder="For Example: What's The Smartest Way For A Small Clothing Brand To Grow Online Sales In 2027?"></textarea>
+    <div class="row">
+      <div><label for="mode">Who Speaks</label>
+        <select id="mode"><option value="order">In Turn, Around The Table</option><option value="random">Random Order Each Round</option></select></div>
+      <div><label for="rounds">Auto Rounds</label>
+        <select id="rounds"><option>1</option><option selected>2</option><option>3</option><option>5</option></select></div>
+    </div>
+    <div class="row"><button class="pri" id="start" type="button">Start The Discussion</button></div>
+    <p class="hint" id="status"></p>
+  </section>
+  <section id="log" aria-live="polite"><div class="empty">The Chat Shows Up Here. Tap A Seat At The Table To Choose Who Talks Next.</div></section>
+</main>
+
+<div id="dock">
+  <div class="wrap">
+    <div class="ctl">
+      <button id="next" type="button">Next Speaker</button>
+      <button id="round" type="button">One Round</button>
+      <button id="auto" type="button">Auto Rounds</button>
+      <button id="stop" class="warn" type="button" disabled>Stop</button>
+    </div>
+    <form class="say" id="sayForm">
+      <textarea id="say" placeholder="Step In: Say Something To The Table" aria-label="Your message to the table"></textarea>
+      <button class="pri" type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<dialog id="set">
+  <form method="dialog" class="dlg" id="setForm">
+    <h2>Settings And Key</h2>
+    <p class="hint">Your Key Is Saved Only In This Browser On This Device. It Isn't In The Page File And Goes Only To The Gateway Below.</p>
+    <label for="host">Your Name</label>
+    <input id="host" autocomplete="off" placeholder="Host">
+    <label for="key">OpenRouter API Key</label>
+    <div class="keyrow"><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-..."><button type="button" id="showKey">Show</button></div>
+    <details>
+      <summary class="hint">How To Get A Key (About 5 Minutes)</summary>
+      <ol class="steps hint">
+        <li>Open OpenRouter.ai And Sign In With Google.</li>
+        <li>Go To Credits And Add A Small Amount, Like $5. This Is Billed Separately From ChatGPT Plus Or Gemini Plans.</li>
+        <li>Go To Keys, Create A Key, And Set A Credit Limit On It If You Like.</li>
+        <li>Paste The Key Here And Tap Save.</li>
+      </ol>
+    </details>
+    <label for="base">Gateway Address</label>
+    <input id="base" type="url" spellcheck="false">
+    <small>OpenRouter Works Straight From A Browser. Change This Only If You Switch Gateways.</small>
+
+    <label>Seats</label>
+    <div class="seats" id="seatCfg"></div>
+    <small id="modelsNote">Model Names Can Be Edited. The List Fills In From The Gateway When It's Reachable.</small>
+    <datalist id="modelList"></datalist>
+
+    <div class="row">
+      <div><label for="len">Reply Length</label>
+        <select id="len"><option value="short">Short (2 To 4 Sentences)</option><option value="medium" selected>Medium (One Paragraph)</option><option value="long">Long (A Few Paragraphs)</option></select></div>
+      <div><label for="lang">Language</label>
+        <select id="lang"><option>English</option><option>Tamil</option><option>Tanglish (Tamil In English Letters)</option></select></div>
+    </div>
+    <label for="style">Table Style</label>
+    <select id="style">
+      <option value="discuss">Friendly Discussion, Build On Each Other</option>
+      <option value="debate">Debate, Push Back And Disagree</option>
+      <option value="brainstorm">Brainstorm, Many Fresh Ideas</option>
+      <option value="panel">Expert Panel, Practical Advice For The Host</option>
+    </select>
+    <div class="row"><button type="button" id="forget">Forget My Key</button><button type="button" id="resetModels">Reset Models</button></div>
+  </form>
+  <div class="dlgfoot"><button type="button" id="closeSet">Cancel</button><button type="button" class="pri" id="saveSet">Save</button></div>
+</dialog>
+
+<script>
+{
+const DEFAULT_BASE='https://openrouter.ai/api/v1';
+const SEATS0=[
+  {id:'claude',name:'Claude',model:'anthropic/claude-sonnet-5.6',color:'#e07a55',on:true},
+  {id:'gpt',name:'ChatGPT',model:'openai/gpt-6.2-sol',color:'#10a37f',on:true},
+  {id:'gemini',name:'Gemini',model:'google/gemini-4-neon',color:'#4a8af4',on:true},
+  {id:'muse',name:'Muse',model:'meta/muse-spark-1.3',color:'#8b5cf6',on:true}
+];
+const LEN={short:'Keep it to 2 to 4 sentences.',medium:'Keep it to one short paragraph, under 120 words.',long:'You may use up to three short paragraphs.'};
+const STYLE={
+  discuss:'This is a friendly, thoughtful discussion. Build on good points, add something new each time.',
+  debate:'This is a lively debate. Push back where you disagree, defend your view with reasons, stay respectful.',
+  brainstorm:'This is a brainstorm. Add fresh, concrete ideas rather than repeating others; riff on the best ones.',
+  panel:'You are on an expert panel advising the host. Give practical, specific advice and respond to the other panelists.'
+};
+
+const store={get(k,d){try{const v=localStorage.getItem('rt_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('rt_'+k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem('rt_'+k)}catch(e){}}};
+
+let seats=store.get('seats',null)||SEATS0.map(s=>({...s}));
+let cfg=Object.assign({base:DEFAULT_BASE,len:'medium',lang:'English',style:'discuss',host:'Host'},store.get('cfg',{}));
+let key=store.get('key','');
+let log=store.get('log',[]);      // {who:'host'|seatId, text, err?}
+let topic=store.get('topic','');
+let spent=store.get('spent',0);
+let turn=store.get('turn',0);     // rotation pointer
+let queue=[];                     // seat ids waiting to speak
+let busy=false, ctrl=null, stopFlag=false;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seatById=id=>seats.find(s=>s.id===id);
+const active=()=>seats.filter(s=>s.on);
+const nameOf=w=>w==='host'?(cfg.host||'Host'):(seatById(w)?.name||w);
+
+function save(){store.set('log',log);store.set('topic',topic);store.set('spent',spent);store.set('turn',turn)}
+
+/* ---------- table picture ---------- */
+function drawTable(talking){
+  const pos=[[200,42],[350,150],[200,258],[50,150]];
+  const nextId=queue[0]||(!busy&&active().length?nextInRotation():null);
+  $('table').innerHTML=`<ellipse cx="200" cy="150" rx="120" ry="78" fill="#0b5a4d" stroke="#e6f5c8" stroke-width="3"/>
+   <ellipse cx="200" cy="150" rx="96" ry="58" fill="none" stroke="rgba(230,245,200,.25)" stroke-width="2"/>
+   <text x="200" y="146" text-anchor="middle" style="font:700 17px 'Inter Tight',sans-serif;fill:#e6f5c8">${esc((cfg.host||'Host').slice(0,10))}</text>
+   <text x="200" y="166" text-anchor="middle" style="font:400 12px Inter,sans-serif;fill:#e6f5c8;opacity:.8">You</text>`+
+   seats.slice(0,4).map((s,i)=>{const [x,y]=pos[i];
+     const cls=['seat',s.on?'':'off',talking===s.id?'talk':'',nextId===s.id&&talking!==s.id?'next':''].join(' ');
+     return `<g class="${cls}" data-id="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.name)}${s.on?'':' (off)'}: speak next">
+      <circle class="ring" cx="${x}" cy="${y}" r="40"/>
+      <circle cx="${x}" cy="${y}" r="33" fill="${esc(s.color)}" stroke="#fff" stroke-width="3"/>
+      <text x="${x}" y="${y+5}" text-anchor="middle">${esc(s.name.length>8?s.name.slice(0,7)+'…':s.name)}</text></g>`}).join('');
+}
+function nextInRotation(){
+  const a=active(); if(!a.length) return null;
+  return a[turn % a.length].id;
+}
+
+/* ---------- transcript ---------- */
+function msgHTML(m,i){
+  const s=m.who==='host'?null:seatById(m.who);
+  const c=s?s.color:'';
+  const sub=s?`<small>${esc(S.model)}</small>`:'';
+  return `<div class="msg ${m.who==='host'?'host':''} ${m.err?'err':''} ${m.wait?'wait':''}" id="m${i}" style="${c?'--c:'+esc(c):''}">
+    <div class="who">${esc(nameOf(m.who))} ${sub}</div><div class="txt">${esc(m.text||'')}</div></div>`;
+}
+function render(){
+  $('log').innerHTML=log.length?log.map(msgHTML).join(''):'<div class="empty">The Chat Shows Up Here. Tap A Seat At The Table To Choose Who Talks Next.</div>';
+  $('meter').textContent='Spent This Chat: $'+spent.toFixed(3);
+  drawTable(null);
+  syncButtons();
+}
+function syncButtons(){
+  const ready=!!topic&&active().length>0;
+  for(const id of ['next','round','auto']) $(id).disabled=busy||!ready;
+  $('start').disabled=busy;
+  $('stop').disabled=!busy;
+}
+function status(t){$('status').textContent=t||''}
+
+/* ---------- building the conversation for one model ---------- */
+function buildMessages(seat, entries, opts){
+  const others=active().filter(s=>s.id!==seat.id).map(s=>s.name);
+  const sys=`You are ${seat.name}, one of the AI guests at a round-table conversation. The other AI guests are ${others.join(', ')||'none right now'}. The host is ${opts.host}, a human who may step in at any time.
+Topic: ${opts.topic}
+${STYLE[opts.style]||STYLE.discuss}
+Speak only as yourself, in first person. Don't write lines for the others and don't start with your own name. Refer to others by name when you respond to them. Answer ${opts.host} directly when they speak to you or to everyone.
+${LEN[opts.len]||LEN.medium} Reply in ${opts.lang}. Plain text only, no headings.`;
+  const out=[{role:'system',content:sys}];
+  const push=(role,content)=>{const l=out[out.length-1];
+    if(l.role===role&&role!=='system') l.content+='\n\n'+content; else out.push({role,content})};
+  push('user',`[${opts.host}]: ${opts.topic}`);
+  for(const m of entries){
+    if(m.err||m.wait||!m.text) continue;
+    if(m.who===seat.id) push('assistant',m.text);
+    else push('user',`[${nameOf(m.who)}]: ${m.text}`);
+  }
+  if(out[out.length-1].role!=='user') push('user',`[Moderator]: ${opts.host} has asked you to continue. Add your next thought.`);
+  else push('user',`[Moderator]: It's your turn, ${seat.name}.`);
+  return out;
+}
+
+/* ---------- SSE stream reader ---------- */
+function makeSSE(onData){
+  let buf='';
+  return chunk=>{
+    buf+=chunk; let i;
+    while((i=buf.indexOf('\n'))>=0){
+      const line=buf.slice(0,i).replace(/\r$/,''); buf=buf.slice(i+1);
+      if(!line.startsWith('data:')) continue;
+      const d=line.slice(5).trim(); if(!d||d==='[DONE]') continue;
+      let j; try{j=JSON.parse(d)}catch(e){continue}
+      onData(j);
+    }
+  };
+}
+
+async function speak(seatId){
+  const seat=seatById(seatId); if(!seat) return;
+  if(!key){openSettings('Add your OpenRouter key first.');throw new Error('nokey')}
+  const entry={who:seat.id,text:'',wait:true};
+  log.push(entry); const idx=log.length-1;
+  render(); drawTable(seat.id);
+  const el=$('m'+idx); el.scrollIntoView({block:'nearest',behavior:'smooth'});
+  const txt=el.querySelector('.txt');
+  status(`${seat.name} is thinking…`);
+  ctrl=new AbortController();
+  const body={model:seat.model,messages:buildMessages(seat,log.slice(0,idx),{topic,style:cfg.style,len:cfg.len,lang:cfg.lang,host:cfg.host||'Host'}),
+    stream:true,max_tokens:cfg.len==='long'?2500:1500,reasoning:{effort:'low'},usage:{include:true}};
+  try{
+    const r=await fetch(cfg.base.replace(/\/+$/,'')+'/chat/completions',{method:'POST',signal:ctrl.signal,
+      headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok){
+      let msg=''; try{const j=await r.json();msg=j.error?.message||JSON.stringify(j)}catch(e){msg=await r.text().catch(()=>'')}
+      const hint=r.status===401?'The key was not accepted. Check it in Settings.':r.status===402?'Your gateway credit has run out. Add credit, then try again.':r.status===404?'The gateway does not know the model "'+seat.model+'". Pick another in Settings.':r.status===429?'Too many requests just now. Wait a moment and try again.':'';
+      throw new Error((hint?hint+' ':'')+'('+r.status+(msg?': '+msg.slice(0,200):'')+')');
+    }
+    const reader=r.body.getReader(), dec=new TextDecoder();
+    const feed=makeSSE(j=>{
+      if(j.error) throw new Error(j.error.message||'Stream error');
+      const d=j.choices?.[0]?.delta?.content;
+      if(d){entry.text+=d; txt.textContent=entry.text}
+      if(j.usage&&typeof j.usage.cost==='number'){spent+=j.usage.cost; $('meter').textContent='Spent This Chat: $'+spent.toFixed(3)}
+    });
+    for(;;){const {value,done}=await reader.read(); if(done) break; feed(dec.decode(value,{stream:true}))}
+    entry.text=entry.text.trim();
+    if(!entry.text){entry.text='(No reply came back. Try again or pick another model.)';entry.err=true}
+  }catch(e){
+    if(e.name==='AbortError'){entry.text=(entry.text?entry.text+'\n':'')+'(Stopped)'; if(entry.text==='(Stopped)') entry.err=true}
+    else{
+      entry.err=true;
+      entry.text=(entry.text?entry.text+'\n\n':'')+(e instanceof TypeError?'Could not reach the gateway. Check your internet connection and the gateway address in Settings.':e.message);
+    }
+  }finally{
+    delete entry.wait; ctrl=null;
+    turn=(active().findIndex(s=>s.id===seat.id)+1)||turn;
+    save(); render(); status('');
+  }
+  if(entry.err && !stopFlag) throw new Error('turnfailed');
+}
+
+async function runQueue(){
+  if(busy) return; busy=true; stopFlag=false; syncButtons();
+  try{
+    while(queue.length&&!stopFlag){const id=queue.shift(); drawTable(id); await speak(id)}
+  }catch(e){ if(e.message==='turnfailed') status('Stopped because a reply failed. Fix it, then carry on.') }
+  finally{queue=[];busy=false;render()}
+}
+function roundOrder(){
+  const a=active().map(s=>s.id);
+  if(cfg.mode==='random'){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a}
+  const k=turn%(a.length||1); return a.slice(k).concat(a.slice(0,k));
+}
+
+/* ---------- controls ---------- */
+$('start').onclick=()=>{
+  const t=$('topic').value.trim(); if(!t){$('topic').focus();status('Type a topic first.');return}
+  if(!key){openSettings('Add your OpenRouter key to start.');return}
+  if(log.length&&t!==topic&&!$('start').dataset.sure){$('start').dataset.sure='1';$('start').textContent='Tap Again To Start Fresh';status('This clears the current chat.');return}
+  delete $('start').dataset.sure;$('start').textContent='Start The Discussion';
+  topic=t;log=[];turn=0;spent=0;save();render();
+  queue=roundOrder();runQueue();
+};
+$('next').onclick=()=>{const id=nextInRotation(); if(id){queue=[id];runQueue()}};
+$('round').onclick=()=>{queue=roundOrder();runQueue()};
+$('auto').onclick=()=>{const n=+$('rounds').value||1;queue=[];for(let i=0;i<n;i++){if(cfg.mode==='random')queue.push(...roundOrder());else{const a=active().map(s=>s.id);const k=turn%a.length;for(let j=0;j<a.length;j++)queue.push(a[(k+j)%a.length])}}runQueue()};
+$('stop').onclick=()=>{stopFlag=true;queue=[];if(ctrl)ctrl.abort();status('Stopping…')};
+$('mode').value=cfg.mode||'order';
+$('mode').onchange=e=>{cfg.mode=e.target.value;store.set('cfg',cfg)};
+$('table').addEventListener('click',e=>{const g=e.target.closest('.seat');if(!g)return;pickSeat(g.dataset.id)});
+$('table').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.seat');if(g){e.preventDefault();pickSeat(g.dataset.id)}});
+function pickSeat(id){
+  const s=seatById(id); if(!s) return;
+  if(!s.on){openSettings(s.name+' is switched off. Tick it to bring it back.');return}
+  if(!topic){status('Start the discussion first, then tap a seat.');return}
+  if(busy){if(!queue.includes(id))queue.unshift(id);status(s.name+' speaks next.');drawTable(null);return}
+  queue=[id];runQueue();
+}
+$('sayForm').addEventListener('submit',e=>{
+  e.preventDefault(); const t=$('say').value.trim(); if(!t) return;
+  if(!topic){$('topic').value=t;$('say').value='';$('start').click();return}
+  log.push({who:'host',text:t}); $('say').value=''; save(); render();
+  $('log').lastElementChild?.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(!busy){queue=roundOrder();runQueue()}
+});
+$('say').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/iPhone|iPad|Android/.test(navigator.userAgent)){e.preventDefault();$('sayForm').requestSubmit()}});
+$('clearLog').onclick=()=>{if(busy)return;const b=$('clearLog');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap Again To Clear';setTimeout(()=>{delete b.dataset.sure;b.textContent='New Chat'},3000);return}
+  delete b.dataset.sure;b.textContent='New Chat';log=[];topic='';turn=0;spent=0;$('topic').value='';save();render();$('topic').focus()};
+$('copyLog').onclick=async()=>{
+  const t='Topic: '+topic+'\n\n'+log.filter(m=>!m.wait).map(m=>nameOf(m.who)+': '+m.text).join('\n\n');
+  try{await navigator.clipboard.writeText(t);status('Chat copied.')}catch(e){status('Copy did not work in this browser.')}
+};
+
+/* ---------- settings ---------- */
+function seatCfgHTML(){
+  return seats.map((s,i)=>`<div class="seatcfg" style="--c:${esc(s.color)}">
+    <div class="line"><input type="checkbox" id="on${i}" ${s.on?'checked':''} aria-label="${esc(s.name)} takes part">
+      <input id="nm${i}" value="${esc(s.name)}" aria-label="Seat ${i+1} name"></div>
+    <label for="md${i}">Model</label><input id="md${i}" list="modelList" value="${esc(s.model)}" spellcheck="false"></div>`).join('');
+}
+function openSettings(msg){
+  $('key').value=key; $('host').value=cfg.host||''; $('base').value=cfg.base; $('len').value=cfg.len; $('lang').value=cfg.lang; $('style').value=cfg.style;
+  $('seatCfg').innerHTML=seatCfgHTML();
+  if(msg) status(msg);
+  try{$('set').showModal()}catch(e){$('set').setAttribute('open','')}
+  loadModels();
+}
+$('openSet').onclick=()=>openSettings();
+$('closeSet').onclick=()=>$('set').close();
+$('showKey').onclick=()=>{const k=$('key');k.type=k.type==='password'?'text':'password';$('showKey').textContent=k.type==='password'?'Show':'Hide'};
+$('forget').onclick=()=>{key='';store.del('key');$('key').value='';status('Key removed from this device.')};
+$('resetModels').onclick=()=>{seats=SEATS0.map(s=>({...s}));$('seatCfg').innerHTML=seatCfgHTML()};
+$('saveSet').onclick=()=>{
+  key=$('key').value.trim(); if(key) store.set('key',key); else store.del('key');
+  cfg.base=$('base').value.trim()||DEFAULT_BASE; cfg.host=$('host').value.trim()||'Host'; cfg.len=$('len').value; cfg.lang=$('lang').value; cfg.style=$('style').value;
+  seats=seats.map((s,i)=>({...s,on:$('on'+i).checked,name:$('nm'+i).value.trim()||s.name,model:$('md'+i).value.trim()||s.model}));
+  store.set('cfg',cfg); store.set('seats',seats);
+  $('set').close(); status(key?'Saved.':'Saved. Add a key to start.'); render();
+};
+let modelsLoaded=false;
+async function loadModels(){
+  if(modelsLoaded) return;
+  try{
+    const r=await fetch(cfg.base.replace(/\/+$/,'')+'/models'); if(!r.ok) throw 0;
+    const j=await r.json(); const ids=(j.data||[]).map(m=>m.id).filter(id=>/^(~?anthropic|~?openai|~?google|~?meta)\//.test(id)).sort();
+    $('modelList').innerHTML=ids.map(id=>`<option value="${esc(id)}">`).join('');
+    $('modelsNote').textContent=Ids.length+' Models Found. Tap A Model Box To Pick From The List Or Type One.';
+    modelsLoaded=true;
+  }catch(E){$('modelsNote').textContent='Could Not Load The Model List Right Now. You Can Still Type A Model Name.'}
+}
+
+/* ---------- Start ---------- */
+$('topic').value=topic;
+render();
+if(!Key) status('Tap Settings And Key To Add Your OpenRouter Key.');
+}
+</script>
+</body>
+</html>
