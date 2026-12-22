@@ -246,7 +246,7 @@ function nextInRotation(){
 function msgHTML(m,i){
   const s=m.who==='host'?null:seatById(m.who);
   const c=s?s.color:'';
-  const sub=s?`<small>${esc(S.model)}</small>`:'';
+  const sub=s?`<small>${esc(s.model)}</small>`:'';
   return `<div class="msg ${m.who==='host'?'host':''} ${m.err?'err':''} ${m.wait?'wait':''}" id="m${i}" style="${c?'--c:'+esc(c):''}">
     <div class="who">${esc(nameOf(m.who))} ${sub}</div><div class="txt">${esc(m.text||'')}</div></div>`;
 }
@@ -430,7 +430,7 @@ async function loadModels(){
     const r=await fetch(cfg.base.replace(/\/+$/,'')+'/models'); if(!r.ok) throw 0;
     const j=await r.json(); const ids=(j.data||[]).map(m=>m.id).filter(id=>/^(~?anthropic|~?openai|~?google|~?meta)\//.test(id)).sort();
     $('modelList').innerHTML=ids.map(id=>`<option value="${esc(id)}">`).join('');
-    $('modelsNote').textContent=Ids.length+' Models Found. Tap A Model Box To Pick From The List Or Type One.';
+    $('modelsNote').textContent=ids.length+' Models Found. Tap A Model Box To Pick From The List Or Type One.';
     modelsLoaded=true;
   }catch(E){$('modelsNote').textContent='Could Not Load The Model List Right Now. You Can Still Type A Model Name.'}
 }
@@ -438,7 +438,7 @@ async function loadModels(){
 /* ---------- Start ---------- */
 $('topic').value=topic;
 render();
-if(!Key) status('Tap Settings And Key To Add Your OpenRouter Key.');
+if(!key) status('Tap Settings And Key To Add Your OpenRouter Key.');
 }
 </script>
 </body>
