@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;
 --g:#00463c;--g2:#0b5a4d;--lime:#e6f5c8;--coral:#ff6f59;
 --bg:light-dark(#f4f6f3,#0d1412);--card:light-dark(#fff,#16201d);--ink:light-dark(#122019,#e8efe9);--mute:light-dark(#5b6b63,#9aaba2);--line:light-dark(#dbe3dd,#25332e);
---claude:#e07a55;--gpt:#10a37f;--gemini:#4a8af4;--muse:#8b5cf6;--host:light-dark(#122019,#e6f5c8)}
+--claude:#e07a55;--gpt:#10a37f;--grok:#e0a82e;--muse:#8b5cf6;--host:light-dark(#122019,#e6f5c8)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(170px + env(safe-area-inset-bottom))}
@@ -95,7 +95,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="wrap">
     <div>
       <h1>AI Round Table</h1>
-      <p>Claude, ChatGPT, Gemini And Muse Spark Take Turns On Your Topic, Each Reading What The Others Said.</p>
+      <p>Claude, ChatGPT, Grok And Muse Spark Take Turns On Your Topic, Each Reading What The Others Said.</p>
       <div class="top">
         <button id="openSet" type="button">Settings And Key</button>
         <button id="copyLog" type="button">Copy Chat</button>
@@ -151,7 +151,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <summary class="hint">How To Get A Key (About 5 Minutes)</summary>
       <ol class="steps hint">
         <li>Open OpenRouter.ai And Sign In With Google.</li>
-        <li>Go To Credits And Add A Small Amount, Like $5. This Is Billed Separately From ChatGPT Plus Or Gemini Plans.</li>
+        <li>Go To Credits And Add A Small Amount, Like $5. This Is Billed Separately From ChatGPT Plus, SuperGrok Or Other AI Plans.</li>
         <li>Go To Keys, Create A Key, And Set A Credit Limit On It If You Like.</li>
         <li>Paste The Key Here And Tap Save.</li>
       </ol>
@@ -189,15 +189,17 @@ const DEFAULT_BASE='https://openrouter.ai/api/v1';
 const SEATS0=[
   {id:'claude',name:'Claude',model:'anthropic/claude-sonnet-5.6',color:'#e07a55',on:true},
   {id:'gpt',name:'ChatGPT',model:'openai/gpt-6.2-sol',color:'#10a37f',on:true},
-  {id:'gemini',name:'Gemini',model:'google/gemini-4-neon',color:'#4a8af4',on:true},
+  {id:'grok',name:'Grok',model:'x-ai/grok-4.7',color:'#e0a82e',on:true},
   {id:'muse',name:'Muse',model:'meta/muse-spark-1.3',color:'#8b5cf6',on:true}
 ];
 const BACKUP={
-  claude:['anthropic/claude-sonnet-5.5','~anthropic/claude-sonnet-latest'],
-  gpt:['openai/gpt-6.1-sol','openai/gpt-6.1-terra'],
-  gemini:['google/gemini-4-carbon','google/gemini-4-hydrogen','google/gemini-3.8-flash','google/gemini-3.1-pro-preview'],
-  muse:['meta/muse-spark-1.2','meta/muse-spark-1.1']
+  anthropic:['anthropic/claude-sonnet-5.5','~anthropic/claude-sonnet-latest'],
+  openai:['openai/gpt-6.1-sol','openai/gpt-6.1-terra'],
+  'x-ai':['~x-ai/grok-latest','x-ai/grok-4.6','x-ai/grok-4.5'],
+  google:['google/gemini-4-carbon','google/gemini-4-hydrogen','google/gemini-3.8-flash','google/gemini-3.1-pro-preview'],
+  meta:['meta/muse-spark-1.2','meta/muse-spark-1.1']
 };
+const backupsFor=m=>BACKUP[String(m).replace(/^~/,'').split('/')[0]]||[];
 const refused=new Set();
 const LEN={short:'Keep it to 2 to 4 sentences.',medium:'Keep it to one short paragraph, under 120 words.',long:'You may use up to three short paragraphs.'};
 const STYLE={
@@ -212,6 +214,12 @@ const store={get(k,d){try{const v=localStorage.getItem('rt_'+k);return v==null?d
   del(k){try{localStorage.removeItem('rt_'+k)}catch(e){}}};
 
 let seats=store.get('seats',null)||SEATS0.map(s=>({...s}));
+// Grok replaced Gemini as the default seat (Dec 2026). A saved Gemini seat that still runs a Google model
+// becomes Grok; a seat someone already switched to another model is kept, only recoloured if it's Grok.
+{const g=SEATS0.find(s=>s.id==='grok');
+ const before=JSON.stringify(seats);
+ seats=seats.map(s=>s.id!=='gemini'?s:/^~?google\//.test(s.model)?{...g,on:s.on}:/^~?x-ai\//.test(s.model)?{...s,color:g.color}:s);
+ if(JSON.stringify(seats)!==before) store.set('seats',seats);}
 let cfg=Object.assign({base:DEFAULT_BASE,len:'medium',lang:'English',style:'discuss',host:'Host'},store.get('cfg',{}));
 let key=store.get('key','');
 let log=store.get('log',[]);      // {who:'host'|seatId, text, err?}
@@ -319,7 +327,7 @@ async function speak(seatId){
   status(`${seat.name} is thinking…`);
   ctrl=new AbortController();
   const msgs=buildMessages(seat,log.slice(0,idx),{topic,style:cfg.style,len:cfg.len,lang:cfg.lang,host:cfg.host||'Host'});
-  const tryList=[seat.model,...(BACKUP[seat.id]||[]).filter(m=>m!==seat.model&&!refused.has(m))];
+  const tryList=[seat.model,...backupsFor(seat.model).filter(m=>m!==seat.model&&!refused.has(m))];
   try{
     let r=null, used=null;
     const first=seat.model;
